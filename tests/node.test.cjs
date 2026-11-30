@@ -234,6 +234,52 @@ test('task polling distinguishes pending and failed outcomes', async () => {
 	}
 });
 
+test('Task/Get returns a matching flat terminal failure as a task result', async () => {
+	for (const [service, record] of [
+		[
+			'seedream',
+			{
+				task_id: 'abc',
+				success: false,
+				error: { code: 'task_failed', message: 'Image generation failed' },
+				trace_id: 'trace-abc',
+			},
+		],
+		['suno', { id: 'abc', error: { code: 'task_failed', message: 'Audio failed' } }],
+	]) {
+		const ctx = context({ resource: 'task', operation: 'get', service, taskId: 'abc' }, [record]);
+		const [[{ json, pairedItem }]] = await node.execute.call(ctx);
+		assert.deepEqual(ctx.calls[0].body, { action: 'retrieve', id: 'abc' });
+		assert.equal(ctx.calls.length, 1);
+		assert.equal(pairedItem.item, 0);
+		assert.equal(json.taskId, 'abc');
+		assert.equal(json.status, 'failed');
+		assert.equal(json.finished, true);
+		assert.equal(json.successful, false);
+		assert.deepEqual(json.error, record.error);
+		assert.deepEqual(json.task, record);
+	}
+});
+
+test('Task/Get keeps identity-less and different-task API errors as request failures', async () => {
+	const params = { resource: 'task', operation: 'get', service: 'seedream', taskId: 'abc' };
+	for (const identity of [{}, { task_id: 'other' }]) {
+		const ctx = context(params, [
+			{ ...identity, success: false, error: { message: 'Lookup denied' } },
+		]);
+		await assert.rejects(node.execute.call(ctx), /Lookup denied/);
+		assert.equal(ctx.calls.length, 1);
+	}
+});
+
+test('generation still rejects a failure response with a task ID', async () => {
+	const ctx = context({ resource: 'seedream', operation: 'generate', prompt: 'example' }, [
+		{ task_id: 'abc', success: false, error: { message: 'Generation rejected' } },
+	]);
+	await assert.rejects(node.execute.call(ctx), /Generation rejected/);
+	assert.equal(ctx.calls.length, 1);
+});
+
 for (const service of ['suno', 'seedream', 'seedance', 'minimax']) {
 	test(`Task/Get Many for ${service} fans out only the requested tasks`, async () => {
 		const params = { resource: 'task', operation: 'getMany', service, taskIds: 'one,\n two' };

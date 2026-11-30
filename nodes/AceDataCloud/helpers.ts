@@ -60,6 +60,7 @@ export async function request(
 	credential: string,
 	endpoint: string,
 	body: IDataObject,
+	taskId?: string,
 ): Promise<IDataObject> {
 	let result: unknown;
 	try {
@@ -74,7 +75,9 @@ export async function request(
 		throw new NodeApiError(context.getNode(), error as JsonObject);
 	}
 	const data = object(result);
-	if (data.success === false || data.error) {
+	// A flat retrieval response can be a failed task with the requested ID.
+	const matchingTask = taskId && (data.id ?? data.task_id) === taskId;
+	if (!matchingTask && (data.success === false || data.error)) {
 		const error = object(data.error);
 		throw new NodeApiError(context.getNode(), {
 			message: String(error.message ?? 'The service rejected this request'),
