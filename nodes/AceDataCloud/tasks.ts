@@ -29,7 +29,13 @@ export async function getTasks(
 			itemIndex: index,
 		});
 	const body = batch ? { action: 'retrieve_batch', ids } : { action: 'retrieve', id: ids[0] };
-	const response = await request(context, credential, `/${service}/tasks`, body);
+	const response = await request(
+		context,
+		credential,
+		`/${service}/tasks`,
+		body,
+		batch ? undefined : ids[0],
+	);
 	const rows = batch ? response.items : [response.task ?? response];
 	if (!Array.isArray(rows))
 		throw new NodeOperationError(
