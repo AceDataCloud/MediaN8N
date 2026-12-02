@@ -8,7 +8,7 @@ In self-hosted n8n, open **Settings → Community nodes → Install**, enter `@a
 
 ## Credentials
 
-Register with Ace Data Cloud, enable the services you intend to use, and create an application token in the console. For a workflow spanning multiple services, select a token with access to those services. Paste it into the **Ace Data Cloud Media API** credential and select an enabled **Service to Test**. Testing sends an empty task lookup. A token limited to one service works with that service. [Ace Data Cloud applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)
+Register with Ace Data Cloud, enable the services you intend to use, and create an application token in the console. If the General Application card has no key, select **Create API Key**, then copy the key shown. Use **Manage Keys → Create** for a separate named or restricted key; for a dedicated application, use **Keys** to copy or create its token. For a workflow spanning multiple services, select a token with access to those services. Paste it into the **Ace Data Cloud Media API** credential and select an enabled **Service to Test**. Testing sends an empty task lookup. A token limited to one service works with that service. [Ace Data Cloud applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)
 
 ## Use the node
 
