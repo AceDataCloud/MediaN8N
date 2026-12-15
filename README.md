@@ -2,6 +2,8 @@
 
 Generate music with Suno, images with Seedream, and videos with Seedance or MiniMax. One Ace Data Cloud node and credential type cover all four services. The Task resource looks up a task that was created by any of them.
 
+In the Suno audio generation node, select **Model** and choose `chirp-v6.1` or `chirp-v6.1-wild`. Saved workflows keep their selected model.
+
 ## Installation
 
 In self-hosted n8n, open **Settings → Community nodes → Install**, enter `@acedatacloud/n8n-nodes-media`, and install. Add **Ace Data Cloud** after a trigger. The node can also be added as an AI Agent tool. n8n Cloud availability depends on n8n verification. [n8n community node installation](https://docs.n8n.io/integrations/community-nodes/installation-and-management/)

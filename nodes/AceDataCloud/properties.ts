@@ -247,6 +247,14 @@ export const properties: INodeProperties[] = [
 						name: 'chirp-v6-wild',
 						value: 'chirp-v6-wild',
 					},
+					{
+						name: 'chirp-v6.1',
+						value: 'chirp-v6.1',
+					},
+					{
+						name: 'chirp-v6.1-wild',
+						value: 'chirp-v6.1-wild',
+					},
 				],
 			},
 		],
